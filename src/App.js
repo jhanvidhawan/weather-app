@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 
 function App() {
-  const API_KEY = '5dcc89560a7696d67c63088992dbce66';
+const API_KEY = process.env.REACT_APP_WEATHER_API_KEY;
 
   const [location, setLocation] = useState({
     lat: 28.6139,
@@ -44,7 +44,7 @@ function App() {
     };
 
     fetchWeather();
-  }, [location, unit]);
+  }, [location, unit,API_KEY]);
 
   const getCurrentLocation = () => {
     if (navigator.geolocation) {
